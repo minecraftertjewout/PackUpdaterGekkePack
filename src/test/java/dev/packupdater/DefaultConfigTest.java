@@ -108,6 +108,7 @@ class DefaultConfigTest {
             UpdaterConfig.KEY_INSTALLER_ASSET,
             UpdaterConfig.KEY_INSTALLER_TOKEN,
             UpdaterConfig.KEY_GUI,
+            UpdaterConfig.KEY_CONFIRM_UPDATE,
             UpdaterConfig.KEY_COMPAT,
             UpdaterConfig.KEY_FALLBACK,
             UpdaterConfig.KEY_ENGINE,

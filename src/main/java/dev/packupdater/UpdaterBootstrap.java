@@ -27,7 +27,7 @@ public final class UpdaterBootstrap {
      * headless session (a dedicated server, a CI job) cannot show a window and would fail
      * trying, so fall back to the non-GUI path there regardless of configuration.
      */
-    private static boolean useGui(UpdaterConfig config) {
+    static boolean useGui(UpdaterConfig config) {
         boolean jvmHeadless = java.awt.GraphicsEnvironment.isHeadless();
 
         // The probe only runs when the compatibility layer is allowed to use it; compat=off is
@@ -320,7 +320,7 @@ public final class UpdaterBootstrap {
         LoadingProgress.message(message);
     }
 
-    private static boolean forceFallback(UpdaterConfig config) {
+    static boolean forceFallback(UpdaterConfig config) {
         return config.compat == UpdaterConfig.Compat.AUTO
                 && config.fallback == UpdaterConfig.Fallback.ALWAYS;
     }
@@ -351,7 +351,7 @@ public final class UpdaterBootstrap {
         return "no diagnostic output";
     }
 
-    private static java.net.http.HttpClient httpClient() {
+    static java.net.http.HttpClient httpClient() {
         return java.net.http.HttpClient.newBuilder()
                 .connectTimeout(java.time.Duration.ofSeconds(30))
                 .followRedirects(java.net.http.HttpClient.Redirect.NORMAL)

@@ -37,6 +37,7 @@ public final class UpdaterConfig {
     public static final String KEY_ENGINE = "packupdater.engine";
     public static final String KEY_SERVER_SIDE = "packupdater.server-side";
     public static final String KEY_FALLBACK = "packupdater.fallback";
+    public static final String KEY_CONFIRM_UPDATE = "packupdater.confirm-update";
 
     public static final String DEFAULT_INSTALLER_URL =
             "https://api.github.com/repos/Jammersmurph/packwiz-installer/releases/latest";
@@ -81,6 +82,7 @@ public final class UpdaterConfig {
 
     public boolean skip;
     public boolean gui;
+    public boolean confirmUpdate;
     public boolean serverSide;
     public Engine engine = Engine.AUTO;
     public Compat compat = Compat.AUTO;
@@ -133,6 +135,7 @@ public final class UpdaterConfig {
 
         config.skip = config.getBoolean(KEY_SKIP, false);
         config.gui = config.getBoolean(KEY_GUI, true);
+        config.confirmUpdate = config.getBoolean(KEY_CONFIRM_UPDATE, false);
         config.serverSide = config.getBoolean(KEY_SERVER_SIDE, false);
         config.engine = config.parseEnum(KEY_ENGINE, Engine.class, Engine.AUTO);
         config.compat = config.parseEnum(KEY_COMPAT, Compat.class, Compat.AUTO);

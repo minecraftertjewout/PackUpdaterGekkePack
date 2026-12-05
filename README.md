@@ -78,6 +78,43 @@ Desktop is unaffected — the installer's window still appears and the player ch
 nothing about how the update runs; it only tells the installer to install server-side mods and to
 skip the window, since a server has neither.
 
+### Update confirmation
+
+To ask players before installing available updates, set:
+
+```properties
+packupdater.confirm-update=true
+```
+
+When enabled, PackUpdater checks the remote `pack.toml` and local manifest before downloading or
+modifying any files:
+
+- If the modpack is already up to date, Minecraft launches normally with no confirmation dialog.
+- On a first-time launch before the modpack has been installed (no local manifest yet), a
+  purple-themed **Install Modpack?** dialog is shown with **Install Now** and **Skip**.
+- On later launches when updates are available, a purple-themed **Modpack Update Available!**
+  dialog is shown with **Update Now** and **Skip**:
+  - **Install Now** / **Update Now** — runs the normal PackWiz installer with progress reporting,
+    optional-mod selection, pack artwork, and rollback behavior, then continues launching Minecraft.
+  - **Skip** — leaves all modpack files untouched (no downloads, modifications, or deletions),
+    does not prompt again during the same launch, and continues launching Minecraft.
+
+If `packupdater.confirm-update` is omitted from an existing `config/packupdater.properties`, it
+defaults to `false` so existing installations keep automatic updates unless opted in. Newly
+generated default configs include `packupdater.confirm-update=true`.
+
+**Platform limitations:**
+
+- **Desktop:** Displays the confirmation dialog in an isolated child JVM when GUI support is
+  available (respecting `packupdater.gui`, `packupdater.compat`, `packupdater.fallback`, and
+  `packupdater.engine`).
+- **Dedicated servers:** Never display a confirmation dialog; `packupdater.server-side=true` (or
+  a dedicated-server launch) preserves automatic server-side installation.
+- **Android / Pojav and headless environments:** When a graphical window cannot be opened (such as
+  `packupdater.engine=direct`, `packupdater.gui=false`, `packupdater.fallback=always`, headless
+  sessions, or Android launchers that forbid spawning a second JVM), PackUpdater does not crash
+  and falls back to the existing automatic silent-update behavior.
+
 Then:
 
 ```
